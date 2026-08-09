@@ -145,12 +145,60 @@ specific went wrong once, and the reason is written into the file next to it.
 | Greek capitals | An accented capital, which is wrong in Greek |
 | Em dashes | A house style rule |
 | Email addresses | A `mailto:` on a domain with no MX record |
+| DMARC | A domain that publishes an address but no anti-spoofing policy |
+| Download links | A PDF link without `download`, so the button opens instead of saving |
 | Indexing state | `noindex` or a stale `robots.txt` surviving into a launch |
 
 `-Launch` additionally fails while any placeholder or TODO note remains.
 
 A check that cannot fail is worse than no check, because it reports success it did not earn.
 Each one was verified against a deliberately broken page before being trusted.
+
+## Security
+
+The honest version first: this is a static site. No API, no database, no login,
+no form, no server-side code. There is nothing to inject into, no session to steal
+and no query to poison. Bots probing for `/wp-login.php`, `/.env` or `/.git/config`
+get the styled 404 page, because CloudFront maps S3's 403 to 404 and the bucket
+answers nothing but CloudFront anyway. Most of a web security checklist simply does
+not apply here, and pretending otherwise would be theatre.
+
+Two things do apply.
+
+**Someone running up the bill.** The only attack with a real cost is looping requests
+until CloudFront leaves the free tier. Three layers answer it: a $5 monthly budget at
+80% actual and 100% forecast, Cost Anomaly Detection comparing each day against the
+account's learned baseline, and an SNS topic so the anomaly alert arrives the day it
+happens rather than in the next daily digest. Email subscribers cannot receive
+`IMMEDIATE` notifications, which is the only reason the topic exists.
+
+Rate limiting is deliberately absent. AWS WAF costs about $5/month, five times the
+rest of the stack, to protect a page with nothing worth abusing. The cheaper answer,
+when it is needed, is to flip the apex record to `proxied` and let Cloudflare's free
+tier absorb it. That trades a second CDN hop for free rate limiting and bot filtering,
+and it is the right trade the day the Bedrock demo ships and not before.
+
+**Someone forging mail from the domain.** Publishing an address advertises a domain
+worth spoofing. SPF alone does not stop it: SPF validates the envelope sender, which
+the recipient never sees, while the `From:` line a human reads goes unchecked. So the
+zone publishes DMARC at `p=reject` with strict alignment and `sp=reject` for
+subdomains. Nothing legitimate sends as this domain, since Email Routing forwards and
+cannot send, so there is no mail for enforcement to break. `tools/check.ps1` fails if
+the record disappears and warns if it ever weakens to `p=none`.
+
+Transport and browser-side hardening are in `cdn.tf`: HSTS with `preload` and a
+two-year max-age, `default-src 'none'` CSP with no `unsafe-inline`, `frame-ancestors
+'none'`, `base-uri 'none'`, `form-action 'none'`, `nosniff`, a restrictive
+`Permissions-Policy`, and TLS 1.2 as the floor. The origin bucket blocks all public
+access, enforces bucket-owner ownership, encrypts at rest, denies any request not
+over TLS, and its policy names this one distribution's ARN rather than CloudFront in
+general. CAA limits certificate issuance to the three CAs that legitimately issue for
+this zone.
+
+**The parts a repository cannot enforce**, which matter more than any of the above:
+MFA on the root account, MFA on the IAM user, and not leaving a long-lived
+`AdministratorAccess` access key sitting in `~/.aws/credentials`. Terraform can build
+a locked-down bucket all day; none of it survives an account takeover.
 
 ## Email
 

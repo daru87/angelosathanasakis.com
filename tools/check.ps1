@@ -306,6 +306,54 @@ foreach ($d in $domains.Keys) {
 }
 
 # ---------------------------------------------------------------------------
+# DMARC on every domain the site publishes an address for.
+#
+# Publishing an address invites mail in. It also advertises a domain worth
+# forging, and SPF alone does not stop that: SPF validates the envelope sender,
+# which the recipient never sees, while the From: line the human reads is
+# unchecked. DMARC is what binds them, and without the record a receiver has no
+# instruction and delivers the forgery.
+#
+# p=none is treated as a warning rather than a pass. It is a valid staging step
+# while reports are collected, but it enforces nothing, and a monitoring-only
+# policy left in place for a year is the usual way this ends.
+# ---------------------------------------------------------------------------
+Head 'DMARC'
+$before = $fail
+
+function Get-TxtRecords($name) {
+    foreach ($server in @($null, '1.1.1.1', '8.8.8.8')) {
+        try {
+            $p = @{ Name = $name; Type = 'TXT'; ErrorAction = 'Stop' }
+            if ($server) { $p.Server = $server }
+            $txt = @(Resolve-DnsName @p | Where-Object { $_.QueryType -eq 'TXT' })
+            if ($txt.Count -gt 0) { return $txt }
+        } catch { }
+    }
+    return @()
+}
+
+foreach ($d in $domains.Keys) {
+    $records = Get-TxtRecords "_dmarc.$d"
+    $dmarc   = $records | ForEach-Object { $_.Strings -join '' } | Where-Object { $_ -match '^v=DMARC1' }
+
+    if (-not $dmarc) {
+        if (Test-Connection 1.1.1.1 -Count 1 -Quiet -ErrorAction SilentlyContinue) {
+            Fail "$d has no DMARC record: anyone can forge mail from this domain"
+        } else {
+            Warn "offline, could not verify DMARC for $d"
+        }
+        continue
+    }
+
+    $policy = [regex]::Match($dmarc, '\bp=(none|quarantine|reject)\b').Groups[1].Value
+    if ($policy -eq 'reject')          { Pass "$d publishes DMARC p=reject" }
+    elseif ($policy -eq 'quarantine')  { Pass "$d publishes DMARC p=quarantine" }
+    elseif ($policy -eq 'none')        { Warn "$d publishes DMARC p=none, which enforces nothing" }
+    else                               { Fail "$d has a DMARC record with no readable policy: $dmarc" }
+}
+
+# ---------------------------------------------------------------------------
 # Em dashes.
 #
 # Heavy em dash use is a recognisable machine-writing tic, and readers who have

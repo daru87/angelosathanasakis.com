@@ -60,6 +60,43 @@ resource "cloudflare_dns_record" "www" {
 }
 
 # ---------------------------------------------------------------------------
+# DMARC
+# ---------------------------------------------------------------------------
+
+# Without this record, anyone can put angelos@angelosathanasakis.com in a From:
+# header and most receivers will deliver it. SPF alone does not stop that: SPF
+# validates the envelope sender, which the recipient never sees, and this zone
+# publishes ~all rather than -all because Cloudflare Email Routing forwards.
+#
+# DMARC is what ties the visible From: domain to an authenticated identity and
+# states what to do when they disagree. p=reject is safe here precisely because
+# nothing legitimate sends as this domain, so there is no mail to break.
+#
+# Strict alignment on both, since there are no subdomains sending mail and no
+# third-party sender to accommodate. sp=reject covers subdomains, which is the
+# usual way a domain gets spoofed once the apex is locked down.
+#
+# Terraform owns this record but deliberately does not own the MX, SPF or DKIM
+# records that Cloudflare Email Routing writes for itself. See the README.
+resource "cloudflare_dns_record" "dmarc" {
+  zone_id = var.cloudflare_zone_id
+  name    = "_dmarc.${var.domain_name}"
+  type    = "TXT"
+  ttl     = 3600
+  content = join(" ", [
+    "v=DMARC1;",
+    "p=${var.dmarc_policy};",
+    "sp=${var.dmarc_policy};",
+    "adkim=s;",
+    "aspf=s;",
+    "fo=1;",
+    "rua=mailto:${var.dmarc_report_email};",
+    "ruf=mailto:${var.dmarc_report_email}",
+  ])
+  comment = "DMARC, managed by Terraform"
+}
+
+# ---------------------------------------------------------------------------
 # CAA
 # ---------------------------------------------------------------------------
 

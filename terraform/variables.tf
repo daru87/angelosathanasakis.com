@@ -88,3 +88,60 @@ variable "budget_alert_email" {
   description = "Address to notify when the budget threshold is forecast to be exceeded."
   type        = string
 }
+
+variable "anomaly_alert_usd" {
+  description = <<-EOT
+    Absolute daily cost impact, in USD, that triggers a Cost Anomaly Detection
+    alert. This exists because a monthly budget is the wrong instrument for the
+    only real attack on a static site: someone looping requests to run up the
+    bill. A monthly threshold reports that yesterday was expensive. Anomaly
+    detection reports it while it is still happening.
+  EOT
+  type        = number
+  default     = 5
+}
+
+variable "anomaly_monitor_arn" {
+  description = <<-EOT
+    ARN of an existing Cost Explorer dimensional anomaly monitor to subscribe
+    to. AWS allows only one per account and creates Default-Services-Monitor
+    itself, so on an account that has already opened Cost Explorer this must
+    point at that monitor. Leave empty to have Terraform create one.
+
+    Find it with:
+      aws ce get-anomaly-monitors --region us-east-1 \
+        --query 'AnomalyMonitors[?MonitorDimension==`SERVICE`].MonitorArn'
+  EOT
+  type        = string
+  default     = ""
+}
+
+variable "dmarc_policy" {
+  description = <<-EOT
+    DMARC policy for mail claiming to come from this domain. "reject" is correct
+    here because no legitimate mail originates from it: Cloudflare Email Routing
+    forwards inbound mail and cannot send, so replies leave from a personal
+    mailbox under its own domain. Anything in the wild with this domain in the
+    From: header is therefore forged, and receivers should drop it.
+
+    Use "none" only to collect reports for a while before enforcing.
+  EOT
+  type        = string
+  default     = "reject"
+
+  validation {
+    condition     = contains(["none", "quarantine", "reject"], var.dmarc_policy)
+    error_message = "dmarc_policy must be one of: none, quarantine, reject."
+  }
+}
+
+variable "dmarc_report_email" {
+  description = <<-EOT
+    Address for DMARC aggregate reports. Keeping it on this domain avoids the
+    external-destination authorisation record a third-party address would need.
+    Reports are daily XML from every large mail provider, so expect noise; the
+    signal is a sudden report from a sender you do not recognise.
+  EOT
+  type        = string
+  default     = "angelos@angelosathanasakis.com"
+}
