@@ -124,13 +124,19 @@ elseif ($fail -eq $before) { Pass "$found JSON-LD block(s), valid and placeholde
 # Over ~60 characters and Google truncates it in results.
 # ---------------------------------------------------------------------------
 Head 'Titles'
+$before = $fail
+$titles = 0
 foreach ($p in $pages) {
     if ($p.Name -eq '404.html') { continue }
     $html  = Get-Content $p.FullName -Raw
     $title = [regex]::Match($html, '<title>(.*?)</title>').Groups[1].Value
     if (-not $title)            { Fail "$($p.Rel) has no <title>" }
     elseif ($title.Length -gt 60) { Warn "$($p.Rel) title is $($title.Length) chars: $title" }
+    else { $titles++ }
 }
+# Report on success too. A section that prints nothing reads as a section that
+# did not run, and that is how a check stops being trusted.
+if ($fail -eq $before) { Pass "$titles title(s) present and within 60 characters" }
 
 # ---------------------------------------------------------------------------
 # Canonical and description.
@@ -153,6 +159,7 @@ if ($fail -eq $before) { Pass 'canonical and description present on every page' 
 # is already in styles.css.
 # ---------------------------------------------------------------------------
 Head 'Images'
+$before = $fail
 $imgs = 0
 foreach ($p in $pages) {
     $html = Get-Content $p.FullName -Raw
@@ -164,7 +171,32 @@ foreach ($p in $pages) {
         if ($m.Value -notmatch '\salt=') { Fail "$($p.Rel) has an <img> without alt" }
     }
 }
-if ($imgs -eq 0) { Pass 'no <img> tags yet (placeholders still in use)' }
+if ($imgs -eq 0)         { Pass 'no <img> tags yet (placeholders still in use)' }
+elseif ($fail -eq $before) { Pass "$imgs <img> tag(s), all with width, height and alt" }
+
+# ---------------------------------------------------------------------------
+# A button that says Download must download.
+#
+# Without the download attribute the browser renders the PDF inline, because
+# S3 serves it as Content-Disposition: inline. The button then does something
+# other than what its own label promises, on every page, in both languages.
+# The attribute value also sets the saved filename, so it lands as a name that
+# means something in a recruiter's downloads folder rather than as cv.pdf.
+# ---------------------------------------------------------------------------
+Head 'Download links'
+$before = $fail
+$dl = 0
+foreach ($p in $pages) {
+    $html = Get-Content $p.FullName -Raw
+    foreach ($m in [regex]::Matches($html, '<a\b[^>]*href="[^"]*\.pdf"[^>]*>')) {
+        $dl++
+        if ($m.Value -notmatch '\sdownload=') {
+            Fail "$($p.Rel) links a PDF without a download attribute"
+        }
+    }
+}
+if ($dl -eq 0)             { Warn 'no PDF links found' }
+elseif ($fail -eq $before) { Pass "$dl PDF link(s), all set to download rather than open" }
 
 # ---------------------------------------------------------------------------
 # Language parity.
