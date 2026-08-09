@@ -152,6 +152,46 @@ foreach ($p in $pages) {
 if ($fail -eq $before) { Pass 'canonical and description present on every page' }
 
 # ---------------------------------------------------------------------------
+# Share cards.
+#
+# A page with og:title and og:description but no og:image previews as a grey
+# text box everywhere it is shared, and LinkedIn caches that scrape. Adding the
+# tag afterwards does not fix links already posted, so this has to be right
+# before the URL is shared rather than after someone notices.
+#
+# The referenced file is checked on disk too. A broken og:image is worse than a
+# missing one: the crawler follows the URL, gets a 404, and caches the failure.
+# ---------------------------------------------------------------------------
+Head 'Share cards'
+$before = $fail
+$cards = 0
+foreach ($p in $pages) {
+    # 404 is deliberately excluded. Nobody shares a 404, and it carries no
+    # canonical or description either.
+    if ($p.Name -eq '404.html') { continue }
+    $html = Get-Content $p.FullName -Raw
+
+    foreach ($tag in 'og:image', 'og:image:width', 'og:image:height', 'og:image:alt') {
+        if ($html -notmatch [regex]::Escape("property=`"$tag`"")) {
+            Fail "$($p.Rel) has no $tag"
+        }
+    }
+    if ($html -notmatch 'name="twitter:card"') { Fail "$($p.Rel) has no twitter:card" }
+
+    $m = [regex]::Match($html, 'property="og:image" content="https://angelosathanasakis\.com(/[^"]+)"')
+    if (-not $m.Success) {
+        Fail "$($p.Rel) og:image is missing or not an absolute URL on this domain"
+    } else {
+        $cards++
+        $file = Join-Path $SiteDir ($m.Groups[1].Value.TrimStart('/') -replace '/', '\')
+        if (-not (Test-Path $file)) {
+            Fail "$($p.Rel) og:image points at $($m.Groups[1].Value), which does not exist"
+        }
+    }
+}
+if ($fail -eq $before) { Pass "$cards page(s) with a share card, every file present" }
+
+# ---------------------------------------------------------------------------
 # Images must carry width and height.
 #
 # The attributes let the browser reserve space and avoid layout shift. They

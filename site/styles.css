@@ -50,13 +50,13 @@
      only where it is a solid fill with its own ink on top: buttons, the
      progress bar, step badges, connectors. That distinction is why the button
      used to come out brown in the light theme. */
-  --brand:       #f59800;
+  --brand:       #f59f1a;
   --brand-ink:   #1a1206;
 
   /* One colour per certification tier, so the wall of chips reads as a
      hierarchy instead of a list. Used on borders, tints and the verify arrow,
      never on the label, which stays at full text contrast. */
-  --c-pro:       #f59800;
+  --c-pro:       #f59f1a;
   --c-spec:      #b07cf0;
   --c-assoc:     #3ecfb2;
   --c-found:     #5aa9f0;
@@ -99,22 +99,28 @@
     --muted:       #586475;
     --faint:       #5a6878;
 
-    /* AWS orange hue, darkened to 4.77:1 on this background and 5.21:1 on a
-       white card. #FF9900 itself would be unreadable here. */
-    --accent:      #8f5a00;
-    --accent-2:    #7a4d00;
+    /* The brand orange cannot be text here: #F59F1A measures 1.95:1 on this
+       background against the 4.5:1 AA needs. At the lightness AA forces, the
+       only lever left is hue, so this sits at 26 degrees rather than 38. Same
+       contrast as the mustard it replaces, reads as burnt orange instead.
+       5.07:1 on the page, 4.50:1 on a band, 5.54:1 on a white card. */
+    --accent:      #ac4c03;
+    --accent-2:    #8a3d02;
 
-    /* Same brand orange as the night theme. It is a fill here, not text. */
-    --brand:       #f59800;
+    /* Same brand orange as the night theme. It is a fill here, not text,
+       so it carries the full colour: 8.70:1 against --brand-ink. */
+    --brand:       #f59f1a;
     --brand-ink:   #1a1206;
 
-    /* Tier colours darkened for a light background. */
-    --c-pro:       #a06200;
+    /* Tier colours darkened for a light background. The Professional tier
+       tracks --accent, as it does in the night theme. Its previous #a06200
+       measured 4.02:1 on the banded sections, which was already under AA. */
+    --c-pro:       #ac4c03;
     --c-spec:      #7c3aed;
-    --c-assoc:     #0d8a76;
-    --c-found:     #2563eb;
-    --accent-soft: rgba(143, 90, 0, 0.09);
-    --accent-line: rgba(143, 90, 0, 0.30);
+    --c-assoc:     #0b7664;
+    --c-found:     #225cdb;
+    --accent-soft: rgba(172, 76, 3, 0.09);
+    --accent-line: rgba(172, 76, 3, 0.30);
 
     --hairline: rgba(255, 255, 255, 0.9);
     --dot:      rgba(28, 44, 66, 0.06);
@@ -130,8 +136,8 @@
   --bg: #0d1420; --bg-alt: #101d33; --surface: #16202f; --surface-2: #1c2839;
   --surface-3: #243247; --border: #2e3d55; --border-soft: #222e42;
   --text: #e9eef6; --text-dim: #b5c3d6; --muted: #8395ad; --faint: #7488a2;
-  --accent: #e89000; --accent-2: #f5b74d; --brand: #f59800; --brand-ink: #1a1206;
-  --c-pro: #f59800; --c-spec: #b07cf0; --c-assoc: #3ecfb2; --c-found: #5aa9f0;
+  --accent: #e89000; --accent-2: #f5b74d; --brand: #f59f1a; --brand-ink: #1a1206;
+  --c-pro: #f59f1a; --c-spec: #b07cf0; --c-assoc: #3ecfb2; --c-found: #5aa9f0;
   --accent-soft: rgba(245,152,0,.13); --accent-line: rgba(245,152,0,.34);
   --hairline: rgba(255,255,255,.055); --dot: rgba(255,255,255,.05); --grain: .055;
   --shadow: 0 1px 2px rgba(0,0,0,.38), 0 10px 26px -14px rgba(0,0,0,.7);
@@ -142,9 +148,9 @@
   --bg: #f3f5f7; --bg-alt: #e3e8ef; --surface: #ffffff; --surface-2: #f6f8fa;
   --surface-3: #edf0f4; --border: #d2d8e1; --border-soft: #e2e6ed;
   --text: #151d29; --text-dim: #3a4655; --muted: #586475; --faint: #5a6878;
-  --accent: #8f5a00; --accent-2: #6b4300; --brand: #f59800; --brand-ink: #1a1206;
-  --c-pro: #a06200; --c-spec: #7c3aed; --c-assoc: #0d8a76; --c-found: #2563eb;
-  --accent-soft: rgba(143,90,0,.09); --accent-line: rgba(143,90,0,.30);
+  --accent: #ac4c03; --accent-2: #8a3d02; --brand: #f59f1a; --brand-ink: #1a1206;
+  --c-pro: #ac4c03; --c-spec: #7c3aed; --c-assoc: #0b7664; --c-found: #225cdb;
+  --accent-soft: rgba(172,76,3,.09); --accent-line: rgba(172,76,3,.30);
   --hairline: rgba(255,255,255,.9); --dot: rgba(28,44,66,.06); --grain: .03;
   --shadow: 0 1px 2px rgba(20,30,45,.06), 0 10px 22px -16px rgba(20,30,45,.3);
   color-scheme: light;
@@ -266,8 +272,8 @@ a { color: var(--accent); text-decoration: none; }
   left: 1rem; top: 1rem;
   z-index: 100;
   padding: .6rem 1rem;
-  background: var(--accent);
-  color: #0b0f16;
+  background: var(--brand);
+  color: var(--brand-ink);
   border-radius: var(--radius-sm);
   font-weight: 600;
 }
@@ -502,7 +508,7 @@ section.alt { background: var(--bg-alt); border-block: 1px solid var(--border-so
 }
 .btn:active { transform: translateY(1px); }
 
-.btn-primary { background: var(--accent); color: #120c02; }
+.btn-primary { background: var(--brand); color: var(--brand-ink); }
 .btn-primary:hover { filter: brightness(1.08); }
 
 .btn-ghost { border-color: var(--border); color: var(--text); background: transparent; }
