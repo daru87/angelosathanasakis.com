@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="el" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Observability σε 100 AWS accounts | Άγγελος Αθανασάκης</title>
+<meta name="description" content="Event-driven provisioning alarms σε Landing Zone εθνικής κλίμακας. Παρακολούθηση που προσαρτάται μόνη της σε κάθε πόρο, σε περίπου 100 AWS accounts.">
+<link rel="canonical" href="https://angelosathanasakis.com/el/case-observability.html">
+<link rel="alternate" hreflang="en" href="https://angelosathanasakis.com/case-observability.html">
+<link rel="alternate" hreflang="el" href="https://angelosathanasakis.com/el/case-observability.html">
+<link rel="alternate" hreflang="x-default" href="https://angelosathanasakis.com/case-observability.html">
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+
+<nav class="nav" aria-label="Κύρια πλοήγηση">
+  <div class="nav-inner">
+    <a class="nav-mark" href="/el/">Άγγελος Αθανασάκης<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="/el/#work">Έργα</a></li>
+      <li><a href="/el/#approach">Προσέγγιση</a></li>
+      <li><a href="/el/about.html">Σχετικά</a></li>
+      <li><a href="/el/#contact">Επικοινωνία</a></li>
+    </ul>
+    <div class="lang">
+      <a href="/case-observability.html" lang="en" hreflang="en">EN</a>
+      <a href="/el/case-observability.html" aria-current="true" lang="el">ΕΛ</a>
+    </div>
+    <button class="theme-btn" type="button" aria-label="Εναλλαγή σε φωτεινό θέμα">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Διαδρομή">
+      <a href="/el/">Αρχική</a> <span aria-hidden="true">/</span>
+      <a href="/el/#work">Έργα</a> <span aria-hidden="true">/</span>
+      <span>Observability πολλαπλών λογαριασμών</span>
+    </nav>
+
+    <h1>Observability σε 100 AWS accounts, σε πλατφόρμα εθνικής κλίμακας</h1>
+    <p class="page-sub">
+      Παρακολούθηση που προσαρτιόταν μόνη της σε κάθε πόρο που δημιουργούνταν στο περιβάλλον,
+      γιατί σε εκατό λογαριασμούς κανείς δεν προλαβαίνει χειροκίνητα και κανείς δεν το θυμάται.
+    </p>
+
+    <div class="meta-bar">
+      <div class="meta-cell"><span class="meta-k">ΠΕΛΑΤΗΣ</span><span class="meta-v">Πλατφόρμα δημόσιου τομέα, εθνικής κλίμακας</span></div>
+      <div class="meta-cell"><span class="meta-k">ΡΟΛΟΣ</span><span class="meta-v">Αρχιτεκτονική, IaC &amp; αυτοματισμός</span></div>
+      <div class="meta-cell"><span class="meta-k">ΠΕΡΙΟΔΟΣ</span><span class="meta-v">Μάι – Αύγ 2025</span></div>
+      <div class="meta-cell"><span class="meta-k">ΚΛΙΜΑΚΑ</span><span class="meta-v">~100 λογαριασμοί</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <article class="prose">
+
+      <h2>Το πρόβλημα</h2>
+      <p>
+        Ένα AWS Landing Zone με περίπου εκατό λογαριασμούς. Κάποιοι είχαν είκοσι με σαράντα
+        compute resources, άλλοι λιγότερα από δέκα, και όλοι άλλαζαν από εβδομάδα σε εβδομάδα.
+        Οι πόροι εμφανίζονταν και εξαφανίζονταν πιο γρήγορα από όσο προλάβαινε κανείς να
+        συντηρήσει παρακολούθηση με το χέρι.
+      </p>
+      <p>
+        Και οι διαχειριστές των λογαριασμών δεν επρόκειτο να σταματήσουν να κάνουν λάθη. Αυτό
+        δεν είναι κριτική, είναι περιορισμός σχεδιασμού: σε εκατό λογαριασμούς, η ανθρώπινη
+        προσοχή δεν είναι δικλείδα στην οποία μπορείς να στηριχτείς. Ό,τι κι αν φτιαχνόταν,
+        έπρεπε να δουλεύει χωρίς να θυμηθεί κανείς να το ενεργοποιήσει.
+      </p>
+      <p class="pull">
+        Ο τρόπος που αποτυγχάνει δεν είναι ένα dashboard που λείπει. Είναι ένας πόρος που δεν
+        παρακολουθεί κανείς, απόλυτα ήσυχος, μέχρι τη στιγμή που δεν είναι.
+      </p>
+
+      <h2>Τι έφτιαξα</h2>
+      <p>
+        Provisioning alarms που αντιδρούσε στο περιβάλλον αντί να το περιγράφει. Όταν
+        οποιοσδήποτε σε οποιονδήποτε λογαριασμό δημιουργούσε <strong>EC2 instance, workload σε
+        ECS ή EKS, application load balancer ή NAT gateway</strong>, η παρακολούθηση
+        προσαρτιόταν μόνη της. Χωρίς αίτημα, χωρίς χειροκίνητο βήμα, χωρίς εξάρτηση από αυτόν
+        που το δημιούργησε.
+      </p>
+      <p>
+        Τα load balancers και τα NAT gateways βρίσκονται σε αυτή τη λίστα σκόπιμα. Τα
+        περισσότερα περιβάλλοντα παρακολουθούν compute και σταματούν εκεί, που είναι όπου πάει
+        η προσοχή αλλά όχι όπου διαρρέουν τα χρήματα. Ένα αδρανές load balancer χρεώνει ήσυχα
+        για πάντα, και η επεξεργασία δεδομένων σε NAT gateway είναι από τους πιο αξιόπιστους
+        τρόπους να εκπλαγείς με έναν λογαριασμό AWS.
+      </p>
+
+      <div class="numbers">
+        <div class="number"><b>~100</b><span>AWS accounts σε κάλυψη</span></div>
+        <div class="number"><b>5</b><span>τύποι πόρων με αυτόματη παρακολούθηση</span></div>
+        <div class="number"><b>Μηδέν</b><span>χειροκίνητα βήματα για δημιουργία ή καθαρισμό</span></div>
+        <div class="number"><b>Καθημερινή</b><span>αναφορά κατανάλωσης στο Slack</span></div>
+      </div>
+
+      <h2>Αρχιτεκτονική</h2>
+      <p>
+        Hub and spoke. Κάθε λογαριασμός είχε μόνο έναν κανόνα EventBridge· η λογική ζούσε μία
+        φορά, στον master λογαριασμό, και έφτανε πίσω σε κάθε child μέσω assumed role. Ένα
+        σημείο για αλλαγή συμπεριφοράς, ένα σημείο για debugging, και τίποτα να κρατηθεί σε
+        συγχρονισμό ανάμεσα σε εκατό αντίγραφα.
+      </p>
+    </article>
+
+    <article class="prose">
+      <figure class="figure wide">
+        <div class="dgm">
+          <div class="dgm-cols">
+
+            <div class="dgm-zone">
+              <div class="dgm-zone-head">
+                <img src="/assets/img/aws/group-account.svg" width="17" height="17" alt="">
+                <span>Child account · ένας από ~100</span>
+              </div>
+
+              <div class="dgm-row">
+                <div class="dgm-node is-chip"><img src="/assets/img/aws/ec2.svg" width="22" height="22" alt=""><div><span class="dgm-svc">EC2</span></div></div>
+                <div class="dgm-node is-chip"><img src="/assets/img/aws/ecs.svg" width="22" height="22" alt=""><div><span class="dgm-svc">ECS</span></div></div>
+                <div class="dgm-node is-chip"><img src="/assets/img/aws/eks.svg" width="22" height="22" alt=""><div><span class="dgm-svc">EKS</span></div></div>
+                <div class="dgm-node is-chip"><img src="/assets/img/aws/elb.svg" width="22" height="22" alt=""><div><span class="dgm-svc">ALB</span></div></div>
+                <div class="dgm-node is-chip"><img src="/assets/img/aws/nat-gateway.svg" width="22" height="22" alt=""><div><span class="dgm-svc">NAT Gateway</span></div></div>
+              </div>
+
+              <div class="dgm-link"><i></i><span>δημιουργία ή διαγραφή</span></div>
+
+              <div class="dgm-stack">
+                <div class="dgm-node">
+                  <span class="dgm-step">1</span>
+                  <img src="/assets/img/aws/eventbridge.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">Κανόνας EventBridge</span><span class="dgm-sub">προωθεί το event εκτός του λογαριασμού</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>alarms γράφονται πίσω</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">4</span>
+                  <img src="/assets/img/aws/cloudwatch.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">CloudWatch</span><span class="dgm-sub">alarms προστίθενται ή αφαιρούνται, μαζί με το dashboard</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dgm-zone">
+              <div class="dgm-zone-head">
+                <img src="/assets/img/aws/group-account.svg" width="17" height="17" alt="">
+                <span>Master account</span>
+              </div>
+
+              <div class="dgm-stack">
+                <div class="dgm-node">
+                  <span class="dgm-step">2</span>
+                  <img src="/assets/img/aws/eventbridge.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">Custom event bus</span><span class="dgm-sub">δέχεται events από κάθε λογαριασμό</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>καλεί</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">3</span>
+                  <img src="/assets/img/aws/lambda.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">Alarm manager</span><span class="dgm-sub">παίρνει cross-account role και προσθέτει ή αφαιρεί alarms</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>σε alarm</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">5</span>
+                  <img src="/assets/img/aws/sns.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">SNS</span><span class="dgm-sub">ειδοποίηση με email</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>και</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">6</span>
+                  <img src="/assets/img/aws/lambda.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">Slack notifier</span><span class="dgm-sub">μορφοποιεί το ίδιο alarm για το κανάλι της ομάδας</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <ol class="dgm-legend">
+            <li>Κάποιος σε child λογαριασμό δημιουργεί ή διαγράφει EC2 instance, workload σε ECS ή EKS, ALB ή NAT gateway.</li>
+            <li>Ένας κανόνας EventBridge σε εκείνον τον λογαριασμό προωθεί το event σε custom bus στον master λογαριασμό.</li>
+            <li>Το bus καλεί μια Lambda, που παίρνει cross-account role πίσω στον λογαριασμό προέλευσης.</li>
+            <li>Προσθέτει τα alarms, ή τα αφαιρεί αν ο πόρος έχει φύγει. Ίδια διαδρομή και προς τις δύο κατευθύνσεις.</li>
+            <li>Ένα alarm που χτυπά δημοσιεύει σε SNS, που στέλνει το email.</li>
+            <li>Μια δεύτερη Lambda μορφοποιεί το ίδιο event για το Slack.</li>
+          </ol>
+        </div>
+        <figcaption>Cross-account κύκλος ζωής alarms. Terraform και bash εγκαθιστούσαν το per-account κομμάτι και στους ~100 λογαριασμούς.</figcaption>
+      </figure>
+
+      <p>
+        Ανέλαβα το σύνολο: την αρχιτεκτονική, τον κώδικα Terraform και τα bash scripts που
+        εγκαθιστούσαν τη λύση με τον ίδιο τρόπο σε κάθε λογαριασμό του περιβάλλοντος.
+      </p>
+      <p>
+        Ο μηχανισμός είναι απλός εκ σχεδιασμού. Η δυσκολία δεν ήταν ποτέ η Lambda· ήταν το να
+        γίνει αυτό πανομοιότυπα σε εκατό λογαριασμούς με τις δικές τους ρυθμίσεις, δικαιώματα
+        και ιδιαιτερότητες, σε ένα περιβάλλον όπου δεν μπορούσες να βασιστείς στη συνεργασία
+        των χρηστών του.
+      </p>
+
+      <h2>Η διαγραφή ακολουθούσε την ίδια διαδρομή</h2>
+      <p>
+        Η αφαίρεση ενός πόρου πυροδοτούσε την ίδια ροή και έπαιρνε μαζί της τα alarms του. Αυτό
+        το μισό συνήθως παραλείπεται, και η παράλειψή του κοστίζει και προς τις δύο
+        κατευθύνσεις: τα ορφανά alarms χρεώνονται κάθε μήνα για πάντα, και χτυπούν πάνω σε
+        μετρικές που σταμάτησαν να αναφέρουν, οπότε το κανάλι γεμίζει θόρυβο για πράγματα που
+        δεν υπάρχουν πια.
+      </p>
+      <p class="pull">
+        Ένα σύστημα ειδοποιήσεων που κανείς δεν εμπιστεύεται σιγάζεται, και ένα σιγασμένο
+        σύστημα ειδοποιήσεων είναι χειρότερο από κανένα, γιατί όλοι πιστεύουν ότι ακόμα
+        παρακολουθεί.
+      </p>
+      <p>
+        Η κατασκευή της συμμετρικής διαδρομής είναι η διαφορά ανάμεσα σε κάτι που κάνει καλό
+        demo και σε κάτι που μπορείς να αφήσεις να τρέχει για έναν χρόνο.
+      </p>
+
+      <h2>Γιατί αυτές οι μετρικές</h2>
+      <p>
+        Τα alarms δεν ήταν γενικής υγιεινής. Παρατεταμένο υψηλό CPU σε συνδυασμό με υψηλή
+        κίνηση δικτύου είναι η υπογραφή του <strong>compute που καταναλώνεται από κάτι που δεν
+        ενέκρινε κανείς</strong>: ένα credential που διέρρευσε και μετατρέπεται σε λογαριασμό,
+        το μοτίβο κατάχρησης που κάθε μεγάλο περιβάλλον πολλαπλών λογαριασμών οφείλει να
+        θεωρεί δεδομένο ότι κάποια στιγμή θα το συναντήσει.
+      </p>
+      <p>
+        Αυτές επιλέχθηκαν, και αυτός ήταν ο λόγος. Η παρακολούθηση που σχεδιάζεται γύρω από
+        συγκεκριμένο μοντέλο απειλών μοιάζει διαφορετική από την παρακολούθηση που
+        συναρμολογείται από προεπιλογές.
+      </p>
+      <p class="pull">
+        Ένα workload που συμπεριφέρεται περίεργα φαίνεται το ίδιο στις μετρικές είτε η αιτία
+        είναι bug, είτε λάθος ρύθμιση, είτε εισβολέας.
+      </p>
+      <p>
+        Και αυτή ακριβώς είναι η χρήσιμη ιδιότητα. Τα ίδια alarms που αναδεικνύουν ένα
+        ξεχασμένο περιβάλλον δοκιμών αναδεικνύουν και ένα μη εξουσιοδοτημένο, γιατί σε επίπεδο
+        CPU και δικτύου πρόκειται για το ίδιο γεγονός: κάτι τρέχει που δεν θα έπρεπε. Όταν η
+        κάλυψη είναι αυτόματη, δεν χρειάζεται να ξέρεις εκ των προτέρων ποιο από τα δύο ψάχνεις.
+      </p>
+
+      <h2>Η αναφορά ήρθε πρώτη</h2>
+      <p>
+        Η αναφορά κατανάλωσης ήταν ξεχωριστό εργαλείο σε δικό της pipeline, φτιαγμένη πάνω σε
+        δεδομένα κόστους και χρήσης, και <strong>κατασκευάστηκε πριν από τον αυτοματισμό των
+        alarms</strong>. Αυτή η σειρά ήταν σκόπιμη. Δεν μπορείς να αυτοματοποιήσεις λογικά ένα
+        περιβάλλον που δεν βλέπεις ακόμη, και μια αναλυτική εικόνα του πού πήγαιναν τα χρήματα
+        υπήρχε μέσα σε μέρες αντί για το τέλος του έργου.
+      </p>
+      <p>
+        Έφτανε ως ένα ενιαίο καθημερινό μήνυμα <strong>στο κανάλι Slack των υπευθύνων του
+        έργου</strong>, όχι ως συνημμένο σε email. Η αναφορά δαπανών αλλάζει συμπεριφορά μόνο
+        αν τη διαβάζουν όσοι μπορούν να δράσουν, και αυτό σημαίνει να φτάνει εκεί όπου
+        βρίσκονται ήδη.
+      </p>
+
+      <h2>Παράδοση γνώσης</h2>
+      <p>
+        Πριν αποχωρήσω, εκπαίδευσα πρακτικά δύο συναδέλφους στον αυτοματισμό πολλαπλών
+        λογαριασμών και στη ροή cross-account deployment. Ένας αυτοματισμός που δεν μπορεί να
+        χειριστεί κανείς άλλος είναι υποχρέωση μεταμφιεσμένη σε περιουσιακό στοιχείο.
+      </p>
+
+      <h2>Τεχνολογίες</h2>
+      <div class="tags">
+        <span class="tag">EventBridge</span>
+        <span class="tag">Lambda</span>
+        <span class="tag">CloudWatch</span>
+        <span class="tag">SNS</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">AWS Landing Zones</span>
+        <span class="tag">Control Tower</span>
+        <span class="tag">Bash automation</span>
+        <span class="tag">GitLab CI/CD</span>
+        <span class="tag">Multi-account IAM</span>
+      </div>
+    </article>
+
+    <nav class="pager" aria-label="Περισσότερες μελέτες">
+      <a href="/el/case-manuals.html"><span class="pk">ΠΡΟΗΓΟΥΜΕΝΟ</span><span class="pv">500 σελίδες λογιστικών εγχειριδίων</span></a>
+      <a href="/el/case-catalogue.html"><span class="pk">ΕΠΟΜΕΝΟ</span><span class="pv">Αναζήτηση σε κατάλογο 150.000 SKU</span></a>
+    </nav>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Διαθέσιμος για remote ρόλους παγκοσμίως</h2>
+    <p>Solutions Architect με έδρα την Αθήνα, σε GenAI παραγωγής πάνω σε AWS. Remote παγκοσμίως, ή υβριδικά στην Αθήνα.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:angelos@angelosathanasakis.com">Επικοινωνία</a>
+      <a class="btn btn-ghost" href="/cv.pdf">Κατεβάστε το βιογραφικό</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>&copy; 2026 Άγγελος Αθανασάκης · Αθήνα</span>
+    <span>S3 · CloudFront · Terraform · <a href="https://github.com/daru87/angelosathanasakis.com" target="_blank" rel="noopener">πηγαίος κώδικας</a></span>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

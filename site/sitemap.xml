@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Only <loc> and <lastmod> matter. Google ignores priority and changefreq.
+  Update lastmod when the content changes, not on every deploy: a wrong
+  lastmod is worse than none.
+
+  Both language trees are listed. The reciprocal hreflang links live in each
+  page's <head>; listing only one language here would leave the other
+  discoverable by crawl alone.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- English (x-default) -->
+  <url><loc>https://angelosathanasakis.com/</loc><lastmod>2026-08-08</lastmod></url>
+  <url><loc>https://angelosathanasakis.com/about.html</loc><lastmod>2026-08-08</lastmod></url>
+  <url><loc>https://angelosathanasakis.com/case-catalogue.html</loc><lastmod>2026-08-08</lastmod></url>
+  <url><loc>https://angelosathanasakis.com/case-hr.html</loc><lastmod>2026-08-08</lastmod></url>
+  <url><loc>https://angelosathanasakis.com/case-manuals.html</loc><lastmod>2026-08-08</lastmod></url>
+  <url><loc>https://angelosathanasakis.com/case-observability.html</loc><lastmod>2026-08-08</lastmod></url>
+
+  <!-- Greek -->
+  <url><loc>https://angelosathanasakis.com/el/</loc><lastmod>2026-08-08</lastmod></url>
+  <url><loc>https://angelosathanasakis.com/el/about.html</loc><lastmod>2026-08-08</lastmod></url>
+  <url><loc>https://angelosathanasakis.com/el/case-catalogue.html</loc><lastmod>2026-08-08</lastmod></url>
+  <url><loc>https://angelosathanasakis.com/el/case-hr.html</loc><lastmod>2026-08-08</lastmod></url>
+  <url><loc>https://angelosathanasakis.com/el/case-manuals.html</loc><lastmod>2026-08-08</lastmod></url>
+  <url><loc>https://angelosathanasakis.com/el/case-observability.html</loc><lastmod>2026-08-08</lastmod></url>
+
+</urlset>

@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is gitignored.
+#
+# The Cloudflare API token does NOT go here. It is read from the
+# CLOUDFLARE_API_TOKEN environment variable. See the README.
+
+aws_profile        = "angelos-personal"
+budget_alert_email = "you@example.com"
+repository         = "github.com/<your-username>/angelosathanasakis.com"
+
+# Cloudflare zone Overview page, bottom right. Not a secret.
+cloudflare_zone_id = "0123456789abcdef0123456789abcdef"

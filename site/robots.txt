@@ -1,0 +1,6 @@
+# Live. Crawl away.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://angelosathanasakis.com/sitemap.xml

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="el" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Αξιολόγηση υποψηφίων, από ώρες σε λεπτά | Άγγελος Αθανασάκης</title>
+<meta name="description" content="Ένας retrieval agent που αντιπαραβάλλει 1.000 βιογραφικά με πραγματικές περιγραφές θέσεων, μέσα σε ιδιωτικό VPC προσβάσιμο μόνο μέσω VPN.">
+<link rel="canonical" href="https://angelosathanasakis.com/el/case-hr.html">
+<link rel="alternate" hreflang="en" href="https://angelosathanasakis.com/case-hr.html">
+<link rel="alternate" hreflang="el" href="https://angelosathanasakis.com/el/case-hr.html">
+<link rel="alternate" hreflang="x-default" href="https://angelosathanasakis.com/case-hr.html">
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+
+<nav class="nav" aria-label="Κύρια πλοήγηση">
+  <div class="nav-inner">
+    <a class="nav-mark" href="/el/">Άγγελος Αθανασάκης<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="/el/#work">Έργα</a></li>
+      <li><a href="/el/#approach">Προσέγγιση</a></li>
+      <li><a href="/el/about.html">Σχετικά</a></li>
+      <li><a href="/el/#contact">Επικοινωνία</a></li>
+    </ul>
+    <div class="lang">
+      <a href="/case-hr.html" lang="en" hreflang="en">EN</a>
+      <a href="/el/case-hr.html" aria-current="true" lang="el">ΕΛ</a>
+    </div>
+    <button class="theme-btn" type="button" aria-label="Εναλλαγή σε φωτεινό θέμα">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Διαδρομή">
+      <a href="/el/">Αρχική</a> <span aria-hidden="true">/</span>
+      <a href="/el/#work">Έργα</a> <span aria-hidden="true">/</span>
+      <span>Αντιστοίχιση υποψηφίων</span>
+    </nav>
+
+    <h1>Αξιολόγηση υποψηφίων, από ώρες σε λεπτά</h1>
+    <p class="page-sub">
+      Χίλια βιογραφικά σε έναν φάκελο. Η αντιπαραβολή τους με μια ανοιχτή θέση σήμαινε διάβασμα
+      και φιλτράρισμα σε Excel, οπότε στην πράξη έβλεπαν μόνο τα πιο πρόσφατα.
+    </p>
+
+    <div class="meta-bar">
+      <div class="meta-cell"><span class="meta-k">ΠΕΛΑΤΗΣ</span><span class="meta-v">Ελληνικός όμιλος λιανικής</span></div>
+      <div class="meta-cell"><span class="meta-k">ΡΟΛΟΣ</span><span class="meta-v">Μοναδικός αρχιτέκτονας</span></div>
+      <div class="meta-cell"><span class="meta-k">ΚΑΤΑΣΤΑΣΗ</span><span class="meta-v is-live">Σε παραγωγή από Φεβ 2026</span></div>
+      <div class="meta-cell"><span class="meta-k">ΑΡΧΙΤΕΚΤΟΝΙΚΗ</span><span class="meta-v">Ιδιωτικό VPC, πρόσβαση VPN</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <article class="prose">
+
+      <h2>Το πρόβλημα</h2>
+      <p>
+        Η ομάδα προσλήψεων είχε περίπου χίλια βιογραφικά και ένα σύνολο περιγραφών ανοιχτών
+        θέσεων. Το να τα φέρεις σε επαφή σήμαινε χειροκίνητο διάβασμα και φιλτράρισμα σε Excel:
+        ώρες ανά θέση.
+      </p>
+      <p>
+        Το πραγματικό κόστος δεν ήταν οι ώρες. Ήταν ότι καλοί υποψήφιοι που ήδη υπήρχαν στη
+        βάση δεν έφταναν ποτέ σε κανέναν, επειδή δεν προλάβαινε κανείς. Ένα βιογραφικό οκτώ
+        μηνών ήταν σαν να μην υπήρχε.
+      </p>
+
+      <h2>Τι έφτιαξα</h2>
+      <p>
+        Έναν retrieval agent που ευρετηριάζει τα βιογραφικά μαζί με τις περιγραφές θέσεων του
+        πελάτη και αντιπαραβάλλει υποψηφίους με συγκεκριμένη ανοιχτή θέση κατά παραγγελία. Ο
+        recruiter συζητά μαζί του αντί να διαβάζει μια λίστα κατάταξης.
+      </p>
+
+      <div class="numbers">
+        <div class="number"><b>1.000</b><span>βιογραφικά στο ευρετήριο</span></div>
+        <div class="number"><b>~10</b><span>ταυτόχρονοι χρήστες</span></div>
+        <div class="number"><b>~50</b><span>CloudWatch alarms σε παραγωγή</span></div>
+        <div class="number"><b>Λεπτά</b><span>από το αρχείο σε λίστα επικοινωνίας</span></div>
+      </div>
+
+      <h2>Αρχιτεκτονική</h2>
+      <p>
+        Η απαίτηση ασφαλείας καθόρισε την τοπολογία, και όχι το αντίστροφο. Η εφαρμογή τρέχει σε
+        private subnet, προσβάσιμη μόνο μέσω του VPN του πελάτη. Τα serverless components
+        διατηρήθηκαν όπου το επέτρεπε το όριο ασφαλείας, με πρόσβαση μέσω VPC endpoints αντί για
+        το δημόσιο διαδίκτυο.
+      </p>
+    </article>
+
+    <article class="prose">
+      <figure class="figure wide">
+        <div class="dgm">
+          <div class="dgm-cols">
+
+            <div class="dgm-zone">
+              <div class="dgm-zone-head">
+                <img src="/assets/img/aws/group-account.svg" width="17" height="17" alt="">
+                <span>Δίκτυο πελάτη</span>
+              </div>
+
+              <div class="dgm-stack">
+                <div class="dgm-node">
+                  <span class="dgm-step">1</span>
+                  <img src="/assets/img/aws/iam.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">Recruiter</span><span class="dgm-sub">μέσα στο δίκτυο του πελάτη</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>η μοναδική είσοδος</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">2</span>
+                  <img src="/assets/img/aws/client-vpn.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">Client VPN</span><span class="dgm-sub">δεν υπάρχει δημόσιο endpoint να βρεθεί</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dgm-zone">
+              <div class="dgm-zone-head">
+                <img src="/assets/img/aws/group-vpc.svg" width="17" height="17" alt="">
+                <span>VPC · private subnet</span>
+              </div>
+
+              <div class="dgm-stack">
+                <div class="dgm-node">
+                  <span class="dgm-step">3</span>
+                  <img src="/assets/img/aws/ec2.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">Εφαρμογή &amp; agents</span><span class="dgm-sub">το inference τρέχει δίπλα στα δεδομένα</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>ιδιωτική δρομολόγηση</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">4</span>
+                  <img src="/assets/img/aws/vpc.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">VPC endpoints</span><span class="dgm-sub">gateway και interface, ώστε το serverless να παραμείνει serverless</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>ανάκτηση</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">5</span>
+                  <img src="/assets/img/aws/opensearch.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">Knowledge Base</span><span class="dgm-sub">1.000 βιογραφικά μαζί με τις περιγραφές θέσεων</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <ol class="dgm-legend">
+            <li>Ο recruiter δουλεύει μέσα από το δίκτυο του ίδιου του πελάτη.</li>
+            <li>Η πρόσβαση γίνεται μόνο μέσω του VPN του πελάτη. Δεν υπάρχει δημόσιο endpoint να ανακαλυφθεί, οπότε τα δεδομένα υποψηφίων δεν περνούν ποτέ από δημόσια διαδρομή.</li>
+            <li>Η εφαρμογή και οι agents βρίσκονται στο private subnet, που κρατά το inference δίπλα στα δεδομένα αντί να τα στέλνει έξω και πίσω.</li>
+            <li>Όσα components μπορούσαν να μείνουν serverless έμειναν, με πρόσβαση μέσω gateway και interface endpoints αντί για το διαδίκτυο.</li>
+            <li>Τα βιογραφικά και οι περιγραφές θέσεων του πελάτη ευρετηριάζονται μαζί, και αυτό επιτρέπει στον agent να εξηγεί γιατί ένας υποψήφιος ταιριάζει σε συγκεκριμένο ρόλο.</li>
+          </ol>
+        </div>
+        <figcaption>Η απαίτηση ασφαλείας καθόρισε την τοπολογία. Το serverless διατηρήθηκε όπου το επέτρεπε το όριο.</figcaption>
+      </figure>
+
+      <h2>Οι αποφάσεις που μέτρησαν</h2>
+
+      <h3>Η ασφάλεια καθόρισε την τοπολογία</h3>
+      <p>
+        Η προεπιλογή μου είναι serverless. Εδώ ο πελάτης χρειαζόταν τα δεδομένα υποψηφίων να μην
+        περνούν ποτέ από δημόσια διαδρομή, κάτι που σήμαινε private subnet πίσω από το VPN του.
+        Αντί να εγκαταλείψω εντελώς το serverless, όσα components μπορούσαν να παραμείνουν
+        serverless παρέμειναν, με πρόσβαση μέσω gateway και interface endpoints. Οι ίδιοι οι
+        agents αναπτύχθηκαν μέσα στο VPC ώστε δεδομένα και inference να βρίσκονται κοντά,
+        μειώνοντας και το latency και τη μεταφορά.
+      </p>
+
+      <h3>Διαστασιολόγηση για δέκα χρήστες, όχι για δέκα χιλιάδες</h3>
+      <p>
+        Δύο-τρεις διαχειριστές και τρεις-τέσσερις recruiters. Ο σχεδιασμός για φανταστική
+        κλίμακα θα χρέωνε τον πελάτη για χωρητικότητα που δεν επρόκειτο ποτέ να χρησιμοποιηθεί.
+        Η προσαρμογή στην πραγματική ζήτηση είναι απόφαση, όχι συμβιβασμός.
+      </p>
+
+      <h3>Μια λίστα που κανείς δεν εμπιστεύεται είναι εργαλείο που κανείς δεν ανοίγει</h3>
+      <p>
+        Ο agent εξηγεί γιατί πρότεινε κάθε υποψήφιο, παραπέμπει στα βιογραφικά πίσω από κάθε
+        απάντηση, και συγκρίνει υποψηφίους μεταξύ τους όταν αυτό κάνει τη διαφορά πιο καθαρή. Ο
+        recruiter μπορεί να διαφωνήσει και να ρωτήσει ξανά. Η εμπιστοσύνη είναι το χαρακτηριστικό
+        που κρίνει αν το εργαλείο θα χρησιμοποιείται ακόμη σε έξι μήνες.
+      </p>
+
+      <h3>Ο πελάτης ορίζει τι σημαίνει «καλός υποψήφιος»</h3>
+      <p>
+        Οι προδιαγραφές των θέσεων καταχωρούνται από τον πελάτη, δεν είναι γραμμένες στον κώδικα
+        από εμένα. Περιγράφουν τις ικανότητες που πραγματικά απαιτεί κάθε ρόλος, και ο agent
+        αντιπαραβάλλει με βάση αυτές. Μαζί με το ingestion που ελέγχει ο ίδιος, όλο το σύστημα
+        παραμένει δικό του.
+      </p>
+
+      <h2>Αποτέλεσμα</h2>
+      <p class="pull">
+        Ένας recruiter περνά από χίλια αδιάβαστα βιογραφικά σε μια λίστα με στοιχεία
+        επικοινωνίας μέσα σε λίγα λεπτά συζήτησης.
+      </p>
+      <p>
+        Το σύστημα βρίσκεται σε καθημερινή χρήση από τον Φεβρουάριο του 2026. Ο ίδιος πελάτης
+        ζήτησε στη συνέχεια να επεκταθεί το αδελφό σύστημα, ο βοηθός λογιστικών εγχειριδίων της
+        ίδιας ανάθεσης, και σε άλλη εταιρεία του ομίλου.
+      </p>
+    </article>
+
+    <nav class="pager" aria-label="Περισσότερες μελέτες">
+      <a href="/el/case-catalogue.html"><span class="pk">ΠΡΟΗΓΟΥΜΕΝΟ</span><span class="pv">Αναζήτηση σε κατάλογο 150.000 SKU</span></a>
+      <a href="/el/case-manuals.html"><span class="pk">ΕΠΟΜΕΝΟ</span><span class="pv">500 σελίδες λογιστικών εγχειριδίων</span></a>
+    </nav>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Διαθέσιμος για remote ρόλους παγκοσμίως</h2>
+    <p>Solutions Architect με έδρα την Αθήνα, σε GenAI παραγωγής πάνω σε AWS. Remote παγκοσμίως, ή υβριδικά στην Αθήνα.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:angelos@angelosathanasakis.com">Επικοινωνία</a>
+      <a class="btn btn-ghost" href="/cv.pdf">Κατεβάστε το βιογραφικό</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>&copy; 2026 Άγγελος Αθανασάκης · Αθήνα</span>
+    <span>S3 · CloudFront · Terraform · <a href="https://github.com/daru87/angelosathanasakis.com" target="_blank" rel="noopener">πηγαίος κώδικας</a></span>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>150,000-SKU catalogue search | Angelos Athanasakis</title>
+<meta name="description" content="A RAG assistant that made a 150,000-SKU product catalogue searchable in natural language, built fully serverless on AWS.">
+<link rel="canonical" href="https://angelosathanasakis.com/case-catalogue.html">
+<link rel="alternate" hreflang="en" href="https://angelosathanasakis.com/case-catalogue.html">
+<link rel="alternate" hreflang="el" href="https://angelosathanasakis.com/el/case-catalogue.html">
+<link rel="alternate" hreflang="x-default" href="https://angelosathanasakis.com/case-catalogue.html">
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="nav-mark" href="/">Angelos Athanasakis<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#approach">Approach</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+    <div class="lang">
+      <a href="/case-catalogue.html" aria-current="true" lang="en">EN</a>
+      <a href="/el/case-catalogue.html" lang="el" hreflang="el">ΕΛ</a>
+    </div>
+    <button class="theme-btn" type="button" aria-label="Switch to light theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span aria-hidden="true">/</span>
+      <a href="/#work">Work</a> <span aria-hidden="true">/</span>
+      <span>Catalogue search</span>
+    </nav>
+
+    <h1>Natural-language search across a 150,000-SKU catalogue</h1>
+    <p class="page-sub">
+      A sales team could realistically remember a few hundred products. The rest of the
+      catalogue existed only inside PDFs nobody had time to open.
+    </p>
+
+    <div class="meta-bar">
+      <div class="meta-cell"><span class="meta-k">Client</span><span class="meta-v">Home-renovation retailer, Greece</span></div>
+      <div class="meta-cell"><span class="meta-k">Role</span><span class="meta-v">Sole architect &amp; builder</span></div>
+      <div class="meta-cell"><span class="meta-k">Status</span><span class="meta-v is-live">Live · in production</span></div>
+      <div class="meta-cell"><span class="meta-k">Architecture</span><span class="meta-v">Fully serverless</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <article class="prose">
+
+      <h2>The problem</h2>
+      <p>
+        The client sells bidets, kitchenware and a full home-renovation range. Their product
+        information lived where product information usually lives: in around a hundred
+        manufacturer catalogues as PDFs, plus fifty or sixty spreadsheets.
+      </p>
+      <p>
+        In a live conversation with a customer, a salesperson works from memory. That means the
+        few hundred products they know well. The alternative that was in stock, the complementary
+        item that lifts the basket, the newer model at a better margin: all technically
+        available, all practically invisible.
+      </p>
+      <p>
+        The cost was never a missing feature. It was every quote that quietly under-sold the
+        catalogue.
+      </p>
+
+      <h2>What I built</h2>
+      <p>
+        A retrieval-augmented assistant over the full product corpus, so a salesperson can ask
+        in plain language and get an answer in seconds, including products they didn't know to
+        ask about.
+      </p>
+      <p>
+        The chat interface was never the hard part. <strong>Ingestion was.</strong> A hundred
+        catalogues in inconsistent layouts, mixed with spreadsheets, where a wrong specification
+        in an answer is worse than no answer at all.
+      </p>
+
+      <div class="numbers">
+        <div class="number"><b>150,000</b><span>SKUs indexed</span></div>
+        <div class="number"><b>~100</b><span>manufacturer catalogues</span></div>
+        <div class="number"><b>50–60</b><span>spreadsheets</span></div>
+        <div class="number"><b>~40</b><span>CloudWatch alarms in production</span></div>
+      </div>
+
+      <h2>Architecture</h2>
+      <p>
+        Fully serverless, provisioned end to end with Terraform. Two models doing two different
+        jobs, chosen on cost and fit rather than defaulting to the most capable one everywhere.
+      </p>
+    </article>
+
+    <article class="prose">
+      <figure class="figure wide">
+        <div class="dgm">
+          <div class="dgm-cols">
+
+            <div class="dgm-zone">
+              <div class="dgm-zone-head">
+                <img src="/assets/img/aws/group-account.svg" width="17" height="17" alt="">
+                <span>Ingestion · managed by the client</span>
+              </div>
+
+              <div class="dgm-stack">
+                <div class="dgm-node">
+                  <span class="dgm-step">1</span>
+                  <img src="/assets/img/aws/s3.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">S3</span><span class="dgm-sub">~100 catalogues and 50–60 spreadsheets</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>one page at a time</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">2</span>
+                  <img src="/assets/img/aws/bedrock.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">Vision extraction</span><span class="dgm-sub">reads each page as it was laid out</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>indexed</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">3</span>
+                  <img src="/assets/img/aws/opensearch.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">Knowledge Base</span><span class="dgm-sub">searchable index over the whole corpus</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dgm-zone">
+              <div class="dgm-zone-head">
+                <img src="/assets/img/aws/group-account.svg" width="17" height="17" alt="">
+                <span>Query · sales floor</span>
+              </div>
+
+              <div class="dgm-stack">
+                <div class="dgm-node">
+                  <span class="dgm-step">4</span>
+                  <img src="/assets/img/aws/cloudfront.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">CloudFront</span><span class="dgm-sub">the interface a salesperson uses mid-conversation</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>question</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">5</span>
+                  <img src="/assets/img/aws/agentcore.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">Bedrock agent</span><span class="dgm-sub">retrieves, then answers with a link to the source page</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>hybrid retrieval</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">6</span>
+                  <img src="/assets/img/aws/dynamodb.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">DynamoDB</span><span class="dgm-sub">structured product attributes alongside semantic search</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <ol class="dgm-legend">
+            <li>The client uploads catalogues and spreadsheets themselves. No dependency on me to add a range.</li>
+            <li>Each page is read as a page, so a specification stays attached to the product it belongs to.</li>
+            <li>The result is indexed once and queried by everyone.</li>
+            <li>A salesperson asks in plain language, in front of the customer.</li>
+            <li>The agent answers and links to the exact catalogue page it drew from, so the specification can be checked before it is quoted.</li>
+            <li>Structured attributes are retrieved alongside the semantic match, because "what fits this" is a different question from "what resembles this".</li>
+          </ol>
+        </div>
+        <figcaption>Fully serverless. Ingestion on the left, the query path on the right.</figcaption>
+      </figure>
+
+      <h2>Decisions that mattered</h2>
+
+      <h3>The right model for each job, not the best model everywhere</h3>
+      <p>
+        Reading a catalogue page and reasoning about a customer's question are different tasks,
+        and the strongest available model is not automatically the right answer to both. Models
+        were evaluated per stage and selected on accuracy rather than price, because in a
+        product catalogue a wrong dimension costs more than an expensive token.
+      </p>
+
+      <h3>Every answer links to the page it came from</h3>
+      <p>
+        The assistant cites its source: a link straight to the page of the catalogue the answer
+        was drawn from. A salesperson quoting a specification to a customer can verify it in one
+        click rather than trusting the model.
+      </p>
+
+      <h3>Correctness before throughput on first ingestion</h3>
+      <p>
+        The initial load ran serially rather than in parallel, so I could verify extraction
+        quality across the corpus and catch failures as they happened. Parallel ingestion is a
+        straightforward optimisation, deliberately held back until the output was proven.
+        A fast pipeline that silently mangles a spec table is worse than a slow one being watched.
+      </p>
+
+      <h3>The client feeds it themselves</h3>
+      <p>
+        Adding a new catalogue, updating an old one or removing a discontinued range is done
+        from the interface, by the client. No dependency on me to load a file. That's the
+        difference between delivering a project and delivering a capability.
+      </p>
+
+      <h2>Where it goes next</h2>
+      <p>
+        Complementary products currently rely on the structure of the source material: related
+        items are usually printed together, so page-level retrieval keeps them together. An
+        explicit relationship store is the next step, which will make the behaviour deterministic
+        rather than inferred.
+      </p>
+    </article>
+
+    <nav class="pager" aria-label="More case studies">
+      <a href="/case-observability.html"><span class="pk">Previous</span><span class="pv">Observability across 100 AWS accounts</span></a>
+      <a href="/case-hr.html"><span class="pk">Next</span><span class="pv">Candidate screening, hours to minutes</span></a>
+    </nav>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Open to remote roles worldwide</h2>
+    <p>Athens-based Solutions Architect building and running production GenAI on AWS. Remote worldwide, or hybrid in Athens.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:angelos@angelosathanasakis.com">Get in touch</a>
+      <a class="btn btn-ghost" href="/cv.pdf">Download CV</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>&copy; 2026 Angelos Athanasakis · Athens, Greece</span>
+    <span>S3 · CloudFront · Terraform · <a href="https://github.com/daru87/angelosathanasakis.com" target="_blank" rel="noopener">source</a></span>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

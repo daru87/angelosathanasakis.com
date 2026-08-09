@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="el" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Αναζήτηση σε κατάλογο 150.000 SKU | Άγγελος Αθανασάκης</title>
+<meta name="description" content="Ένας RAG βοηθός που έκανε κατάλογο 150.000 SKU αναζητήσιμο σε φυσική γλώσσα, με πλήρως serverless αρχιτεκτονική σε AWS.">
+<link rel="canonical" href="https://angelosathanasakis.com/el/case-catalogue.html">
+<link rel="alternate" hreflang="en" href="https://angelosathanasakis.com/case-catalogue.html">
+<link rel="alternate" hreflang="el" href="https://angelosathanasakis.com/el/case-catalogue.html">
+<link rel="alternate" hreflang="x-default" href="https://angelosathanasakis.com/case-catalogue.html">
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+
+<nav class="nav" aria-label="Κύρια πλοήγηση">
+  <div class="nav-inner">
+    <a class="nav-mark" href="/el/">Άγγελος Αθανασάκης<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="/el/#work">Έργα</a></li>
+      <li><a href="/el/#approach">Προσέγγιση</a></li>
+      <li><a href="/el/about.html">Σχετικά</a></li>
+      <li><a href="/el/#contact">Επικοινωνία</a></li>
+    </ul>
+    <div class="lang">
+      <a href="/case-catalogue.html" lang="en" hreflang="en">EN</a>
+      <a href="/el/case-catalogue.html" aria-current="true" lang="el">ΕΛ</a>
+    </div>
+    <button class="theme-btn" type="button" aria-label="Εναλλαγή σε φωτεινό θέμα">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Διαδρομή">
+      <a href="/el/">Αρχική</a> <span aria-hidden="true">/</span>
+      <a href="/el/#work">Έργα</a> <span aria-hidden="true">/</span>
+      <span>Αναζήτηση καταλόγου</span>
+    </nav>
+
+    <h1>Αναζήτηση σε φυσική γλώσσα σε κατάλογο 150.000 SKU</h1>
+    <p class="page-sub">
+      Μια ομάδα πωλήσεων μπορεί ρεαλιστικά να θυμάται μερικές εκατοντάδες προϊόντα. Ο υπόλοιπος
+      κατάλογος υπήρχε μόνο μέσα σε PDF που κανείς δεν προλάβαινε να ανοίξει.
+    </p>
+
+    <div class="meta-bar">
+      <div class="meta-cell"><span class="meta-k">ΠΕΛΑΤΗΣ</span><span class="meta-v">Εμπόριο ειδών ανακαίνισης</span></div>
+      <div class="meta-cell"><span class="meta-k">ΡΟΛΟΣ</span><span class="meta-v">Μοναδικός αρχιτέκτονας</span></div>
+      <div class="meta-cell"><span class="meta-k">ΚΑΤΑΣΤΑΣΗ</span><span class="meta-v is-live">Σε παραγωγή</span></div>
+      <div class="meta-cell"><span class="meta-k">ΑΡΧΙΤΕΚΤΟΝΙΚΗ</span><span class="meta-v">Πλήρως serverless</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <article class="prose">
+
+      <h2>Το πρόβλημα</h2>
+      <p>
+        Ο πελάτης εμπορεύεται είδη μπάνιου, κουζίνας και πλήρη γκάμα ανακαίνισης κατοικίας. Οι
+        πληροφορίες προϊόντων βρίσκονταν εκεί που βρίσκονται συνήθως: σε περίπου εκατό
+        καταλόγους κατασκευαστών σε μορφή PDF, μαζί με πενήντα με εξήντα αρχεία Excel.
+      </p>
+      <p>
+        Σε μια ζωντανή συζήτηση με πελάτη, ο πωλητής δουλεύει από μνήμης. Δηλαδή με τα λίγες
+        εκατοντάδες προϊόντα που ξέρει καλά. Η εναλλακτική που ήταν σε στοκ, το συμπληρωματικό
+        είδος που ανεβάζει το καλάθι, το νεότερο μοντέλο με καλύτερο περιθώριο: όλα τεχνικά
+        διαθέσιμα, όλα πρακτικά αόρατα.
+      </p>
+      <p>
+        Το κόστος δεν ήταν ποτέ κάποια λειτουργία που έλειπε. Ήταν κάθε προσφορά που υποτιμούσε
+        σιωπηλά τον κατάλογο.
+      </p>
+
+      <h2>Τι έφτιαξα</h2>
+      <p>
+        Έναν βοηθό retrieval-augmented πάνω στο σύνολο των προϊόντων, ώστε ο πωλητής να ρωτά σε
+        απλή γλώσσα και να παίρνει απάντηση σε δευτερόλεπτα, μαζί με προϊόντα που δεν ήξερε καν
+        ότι έπρεπε να αναζητήσει.
+      </p>
+      <p>
+        Το δύσκολο κομμάτι δεν ήταν ποτέ η συνομιλία. Ήταν το <strong>ingestion</strong>. Εκατό
+        κατάλογοι με ασυνεπείς διατάξεις, μαζί με αρχεία Excel, όπου μια λάθος προδιαγραφή σε
+        μια απάντηση είναι χειρότερη από καμία απάντηση.
+      </p>
+
+      <div class="numbers">
+        <div class="number"><b>150.000</b><span>SKU στο ευρετήριο</span></div>
+        <div class="number"><b>~100</b><span>κατάλογοι κατασκευαστών</span></div>
+        <div class="number"><b>50–60</b><span>αρχεία Excel</span></div>
+        <div class="number"><b>~40</b><span>CloudWatch alarms σε παραγωγή</span></div>
+      </div>
+
+      <h2>Αρχιτεκτονική</h2>
+      <p>
+        Πλήρως serverless, με Terraform από άκρη σε άκρη. Δύο μοντέλα για δύο διαφορετικές
+        δουλειές, επιλεγμένα με κριτήριο κόστος και καταλληλότητα αντί να χρησιμοποιηθεί παντού
+        το ισχυρότερο.
+      </p>
+    </article>
+
+    <article class="prose">
+      <figure class="figure wide">
+        <div class="dgm">
+          <div class="dgm-cols">
+
+            <div class="dgm-zone">
+              <div class="dgm-zone-head">
+                <img src="/assets/img/aws/group-account.svg" width="17" height="17" alt="">
+                <span>Ingestion · το διαχειρίζεται ο πελάτης</span>
+              </div>
+
+              <div class="dgm-stack">
+                <div class="dgm-node">
+                  <span class="dgm-step">1</span>
+                  <img src="/assets/img/aws/s3.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">S3</span><span class="dgm-sub">~100 κατάλογοι και 50–60 αρχεία Excel</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>μία σελίδα τη φορά</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">2</span>
+                  <img src="/assets/img/aws/bedrock.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">Vision extraction</span><span class="dgm-sub">διαβάζει κάθε σελίδα όπως σχεδιάστηκε</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>ευρετηρίαση</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">3</span>
+                  <img src="/assets/img/aws/opensearch.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">Knowledge Base</span><span class="dgm-sub">ευρετήριο πάνω σε όλο το υλικό</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dgm-zone">
+              <div class="dgm-zone-head">
+                <img src="/assets/img/aws/group-account.svg" width="17" height="17" alt="">
+                <span>Ερώτημα · χώρος πωλήσεων</span>
+              </div>
+
+              <div class="dgm-stack">
+                <div class="dgm-node">
+                  <span class="dgm-step">4</span>
+                  <img src="/assets/img/aws/cloudfront.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">CloudFront</span><span class="dgm-sub">το περιβάλλον που χρησιμοποιεί ο πωλητής</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>ερώτηση</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">5</span>
+                  <img src="/assets/img/aws/agentcore.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">Bedrock agent</span><span class="dgm-sub">ανακτά και απαντά με σύνδεσμο στη σελίδα προέλευσης</span></div>
+                </div>
+
+                <div class="dgm-link"><i></i><span>hybrid retrieval</span></div>
+
+                <div class="dgm-node">
+                  <span class="dgm-step">6</span>
+                  <img src="/assets/img/aws/dynamodb.svg" width="30" height="30" alt="">
+                  <div><span class="dgm-svc">DynamoDB</span><span class="dgm-sub">δομημένα χαρακτηριστικά μαζί με τη σημασιολογική αναζήτηση</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <ol class="dgm-legend">
+            <li>Ο πελάτης ανεβάζει μόνος του καταλόγους και αρχεία Excel. Καμία εξάρτηση από εμένα για να μπει μια νέα σειρά.</li>
+            <li>Κάθε σελίδα διαβάζεται ως σελίδα, οπότε μια προδιαγραφή μένει συνδεδεμένη με το προϊόν στο οποίο ανήκει.</li>
+            <li>Το αποτέλεσμα ευρετηριάζεται μία φορά και το ρωτούν όλοι.</li>
+            <li>Ο πωλητής ρωτά σε απλή γλώσσα, μπροστά στον πελάτη.</li>
+            <li>Ο agent απαντά και παραπέμπει στην ακριβή σελίδα του καταλόγου, ώστε η προδιαγραφή να ελεγχθεί πριν μπει σε προσφορά.</li>
+            <li>Τα δομημένα χαρακτηριστικά ανακτώνται μαζί με τη σημασιολογική αντιστοίχιση, γιατί το «τι ταιριάζει με αυτό» είναι άλλη ερώτηση από το «τι μοιάζει με αυτό».</li>
+          </ol>
+        </div>
+        <figcaption>Πλήρως serverless. Αριστερά το ingestion, δεξιά η διαδρομή του ερωτήματος.</figcaption>
+      </figure>
+
+      <h2>Οι αποφάσεις που μέτρησαν</h2>
+
+      <h3>Το κατάλληλο μοντέλο για κάθε δουλειά, όχι το καλύτερο παντού</h3>
+      <p>
+        Το να διαβάσεις μια σελίδα καταλόγου και το να σκεφτείς πάνω στην ερώτηση ενός πελάτη
+        είναι διαφορετικές εργασίες, και το ισχυρότερο διαθέσιμο μοντέλο δεν είναι αυτόματα η
+        σωστή απάντηση και για τα δύο. Τα μοντέλα αξιολογήθηκαν ανά στάδιο και επιλέχθηκαν με
+        κριτήριο την ακρίβεια και όχι την τιμή, γιατί σε έναν κατάλογο προϊόντων μια λανθασμένη
+        διάσταση κοστίζει περισσότερο από ένα ακριβό token.
+      </p>
+
+      <h3>Κάθε απάντηση παραπέμπει στη σελίδα προέλευσης</h3>
+      <p>
+        Ο βοηθός αναφέρει την πηγή του: σύνδεσμο απευθείας στη σελίδα του καταλόγου από την
+        οποία προέκυψε η απάντηση. Ο πωλητής που δίνει μια προδιαγραφή σε πελάτη μπορεί να την
+        επαληθεύσει με ένα κλικ αντί να εμπιστευτεί το μοντέλο.
+      </p>
+
+      <h3>Ορθότητα πριν από ταχύτητα στο πρώτο ingestion</h3>
+      <p>
+        Η αρχική φόρτωση έτρεξε σειριακά και όχι παράλληλα, ώστε να ελέγχω την ποιότητα της
+        εξαγωγής σε όλο το υλικό και να εντοπίζω τα σφάλματα τη στιγμή που συνέβαιναν. Το
+        παράλληλο ingestion είναι εύκολη βελτιστοποίηση. Κρατήθηκε σκόπιμα μέχρι να αποδειχθεί
+        η ποιότητα. Ένα γρήγορο pipeline που αλλοιώνει σιωπηλά έναν πίνακα προδιαγραφών είναι
+        χειρότερο από ένα αργό που παρακολουθείται.
+      </p>
+
+      <h3>Ο πελάτης το τροφοδοτεί μόνος του</h3>
+      <p>
+        Η προσθήκη νέου καταλόγου, η ενημέρωση παλιού ή η αφαίρεση σειράς που καταργήθηκε
+        γίνονται από το περιβάλλον χρήσης, από τον πελάτη. Καμία εξάρτηση από εμένα για να μπει
+        ένα αρχείο. Εκεί είναι η διαφορά ανάμεσα στο να παραδίδεις ένα έργο και στο να
+        παραδίδεις μια δυνατότητα.
+      </p>
+
+      <h2>Τι ακολουθεί</h2>
+      <p>
+        Τα συμπληρωματικά προϊόντα βασίζονται προς το παρόν στη δομή του υλικού: τα σχετικά
+        είδη τυπώνονται συνήθως μαζί, οπότε η ανάκτηση σε επίπεδο σελίδας τα κρατά μαζί. Επόμενο
+        βήμα είναι μια ρητή αποθήκη συσχετίσεων, που θα κάνει τη συμπεριφορά ντετερμινιστική
+        αντί για συμπερασματική.
+      </p>
+    </article>
+
+    <nav class="pager" aria-label="Περισσότερες μελέτες">
+      <a href="/el/case-observability.html"><span class="pk">ΠΡΟΗΓΟΥΜΕΝΟ</span><span class="pv">Observability σε 100 AWS accounts</span></a>
+      <a href="/el/case-hr.html"><span class="pk">ΕΠΟΜΕΝΟ</span><span class="pv">Αξιολόγηση υποψηφίων, από ώρες σε λεπτά</span></a>
+    </nav>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Διαθέσιμος για remote ρόλους παγκοσμίως</h2>
+    <p>Solutions Architect με έδρα την Αθήνα, σε GenAI παραγωγής πάνω σε AWS. Remote παγκοσμίως, ή υβριδικά στην Αθήνα.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:angelos@angelosathanasakis.com">Επικοινωνία</a>
+      <a class="btn btn-ghost" href="/cv.pdf">Κατεβάστε το βιογραφικό</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>&copy; 2026 Άγγελος Αθανασάκης · Αθήνα</span>
+    <span>S3 · CloudFront · Terraform · <a href="https://github.com/daru87/angelosathanasakis.com" target="_blank" rel="noopener">πηγαίος κώδικας</a></span>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+AWS ARCHITECTURE ICONS
+======================
+
+Source   AWS Architecture Icons, official asset package
+         https://aws.amazon.com/architecture/icons/
+Release  Icon-package_07312026 (July 2026)
+Added    2026-08-09
+
+Service icons are the 48px variants, group icons the 32px variants. Copied
+verbatim from the package. Do not edit them.
+
+
+TERMS
+-----
+
+AWS permits these icons to be used in architecture diagrams, presentations,
+documentation and similar material, subject to the AWS Trademark Guidelines.
+Two rules matter here:
+
+  1. Do not modify the icons. No recolouring, no redrawing, no stretching.
+     This is also why they keep their own colours in both the light and dark
+     theme while the rest of the diagram re-themes around them. That is
+     correct behaviour, not an oversight.
+
+  2. Do not imply AWS endorsement, sponsorship or partnership. The diagrams
+     describe systems that were built on AWS. They must not read as though
+     AWS is affiliated with this site or vouches for it.
+
+If either becomes uncertain, re-read the current Trademark Guidelines rather
+than assuming this note is still accurate.
+
+
+UPDATING
+--------
+
+AWS reissues the package roughly quarterly and the download URL changes with
+each release. Find the current link on the page above, then replace the files
+here keeping the same names, so no markup has to change.
+
+
+FILES
+-----
+
+Service icons (48px)
+  agentcore.svg        Amazon Bedrock AgentCore
+  api-gateway.svg      Amazon API Gateway
+  bedrock.svg          Amazon Bedrock
+  client-vpn.svg       AWS Client VPN
+  cloudformation.svg   AWS CloudFormation
+  cloudfront.svg       Amazon CloudFront
+  cloudwatch.svg       Amazon CloudWatch
+  control-tower.svg    AWS Control Tower
+  dynamodb.svg         Amazon DynamoDB
+  ec2.svg              Amazon EC2
+  eventbridge.svg      Amazon EventBridge
+  iam.svg              AWS Identity and Access Management
+  lambda.svg           AWS Lambda
+  opensearch.svg       Amazon OpenSearch Service
+  organizations.svg    AWS Organizations
+  s3.svg               Amazon S3
+  sns.svg              Amazon Simple Notification Service
+  vpc.svg              Amazon Virtual Private Cloud
+
+Group icons (32px, for boundaries)
+  group-account.svg          AWS Account
+  group-private-subnet.svg   Private subnet
+  group-region.svg           Region
+  group-vpc.svg              Virtual private cloud
