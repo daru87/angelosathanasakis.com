@@ -29,6 +29,11 @@ W, H = 1200, 630
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "site" / "assets" / "og"
 
+# The portrait already published on the site, reused rather than re-cropped, so
+# the face on a shared link is the same face on the page it opens.
+PORTRAIT = REPO / "site" / "assets" / "img" / "angelos.jpg"
+AVATAR = 176
+
 # Straight from the night theme in styles.css.
 BG        = (13, 20, 32)
 BG_GLOW   = (16, 29, 51)
@@ -125,19 +130,49 @@ def background():
     return img
 
 
+def avatar(img, cx, cy):
+    """Circular headshot. A card with a face on it is a different object in a
+    feed from a card with only type on it."""
+    photo = Image.open(PORTRAIT).convert("RGB")
+
+    # The file is cropped 4:5 for the page, so take a square from the top of it
+    # rather than squashing the whole thing into a circle.
+    w, h = photo.size
+    photo = photo.crop((0, 0, w, w)).resize((AVATAR, AVATAR), Image.LANCZOS)
+
+    # Mask drawn at 4x and downsampled, because PIL's ellipse has no
+    # antialiasing and a hard-edged circle looks like a mistake.
+    scale = 4
+    mask = Image.new("L", (AVATAR * scale, AVATAR * scale), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, AVATAR * scale - 1, AVATAR * scale - 1], fill=255)
+    mask = mask.resize((AVATAR, AVATAR), Image.LANCZOS)
+
+    box = (cx - AVATAR // 2, cy - AVATAR // 2)
+    img.paste(photo, box, mask)
+
+    r = AVATAR // 2
+    d = ImageDraw.Draw(img, "RGBA")
+    d.ellipse([cx - r - 5, cy - r - 5, cx + r + 5, cy + r + 5], outline=(*BRAND, 210), width=3)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(*BG, 120), width=1)
+
+
 def build(name, eyebrow, headline, footnote):
     img = background()
     d = ImageDraw.Draw(img, "RGBA")
 
     x = 88
     right = W - 88
-    maxw = right - x
+
+    # Text stops clear of the portrait. Measured, not guessed: the circle spans
+    # cx +/- 93 including its ring, so the text column ends 44px before that.
+    avatar_cx, avatar_cy = W - 88 - AVATAR // 2, 208
+    maxw = (avatar_cx - AVATAR // 2 - 5) - 44 - x
 
     d.text((x, 92), eyebrow, font=font(SEMI, 25), fill=BRAND)
 
     # Shrink to fit rather than truncate. A cut-off headline in a preview reads
     # as a broken page.
-    for size in (74, 66, 60, 54, 48, 44):
+    for size in (74, 66, 60, 54, 48, 44, 40, 36):
         f = font(BOLD, size)
         lines = wrap(d, headline, f, maxw)
         if len(lines) <= 3:
@@ -160,6 +195,8 @@ def build(name, eyebrow, headline, footnote):
     label = "Αθήνα, Ελλάδα" if name.startswith("el/") else "Athens, Greece"
     lf = font(REG, 26)
     d.text((right - d.textlength(label, font=lf), H - 68), label, font=lf, fill=MUTED)
+
+    avatar(img, avatar_cx, avatar_cy)
 
     path = OUT / f"{name.replace('/', '-')}.png"
     path.parent.mkdir(parents=True, exist_ok=True)
