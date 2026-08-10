@@ -1079,25 +1079,31 @@ footer {
   overflow: hidden;
 }
 
+/* The container carries aspect-ratio 4/5 and the file is cropped to match, so
+   cover has nothing to crop. It stays because a future photo may not be. */
 .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-.portrait-mark {
-  font-size: clamp(3rem, 9vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: -.05em;
-  color: var(--accent);
-  line-height: 1;
-  opacity: .9;
+/* Scrim under the caption. The bottom of a portrait is whatever the photo has
+   there, which no token can predict, so the caption brings its own background
+   rather than trusting --faint to land on something it contrasts with. */
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4.5rem;
+  background: linear-gradient(to top, rgba(6, 10, 17, .78), rgba(6, 10, 17, 0));
+  pointer-events: none;
 }
 
-.portrait-mark + span {
+.portrait-loc {
   position: absolute;
+  z-index: 1;
   bottom: .9rem;
   font-family: var(--mono);
   font-size: .64rem;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--faint);
+  color: #dfe6f0;
 }
 
 /* --------------------------------------------------------------------------
