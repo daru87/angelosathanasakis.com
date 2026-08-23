@@ -53,7 +53,7 @@ BOLD, SEMI, REG = "segoeuib.ttf", "seguisb.ttf", "segoeui.ttf"
 CARDS = {
     "home": ("SOLUTIONS ARCHITECT · GENAI & AWS",
              "Angelos Athanasakis",
-             "Three GenAI systems live in production · 11x AWS Certified"),
+             "Three GenAI systems live in production · 12x AWS Certified"),
     "about": ("ABOUT",
               "Fifteen years before the first line of Terraform",
               "Hospitality to production GenAI on AWS"),
@@ -72,7 +72,7 @@ CARDS = {
 
     "el/home": ("SOLUTIONS ARCHITECT · GENAI & AWS",
                 "Άγγελος Αθανασάκης",
-                "Τρία συστήματα GenAI σε παραγωγή · 11x AWS Certified"),
+                "Τρία συστήματα GenAI σε παραγωγή · 12x AWS Certified"),
     "el/about": ("ΣΧΕΤΙΚΑ",
                  "Δεκαπέντε χρόνια πριν την πρώτη γραμμή Terraform",
                  "Από τον τουρισμό στο production GenAI πάνω σε AWS"),

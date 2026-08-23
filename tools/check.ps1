@@ -161,6 +161,13 @@ if ($fail -eq $before) { Pass 'canonical and description present on every page' 
 #
 # The referenced file is checked on disk too. A broken og:image is worse than a
 # missing one: the crawler follows the URL, gets a 404, and caches the failure.
+#
+# og:title and og:description are checked because they were missing from ten of
+# the twelve pages and this section passed anyway. It only ever asserted the
+# image, while the comment above it assumed the text tags were there. Scrapers do
+# fall back to <title> and the meta description, so the previews were not broken,
+# but a check that reports ok on a page it never looked at properly is worse than
+# no check. Both tags are now required.
 # ---------------------------------------------------------------------------
 Head 'Share cards'
 $before = $fail
@@ -171,7 +178,7 @@ foreach ($p in $pages) {
     if ($p.Name -eq '404.html') { continue }
     $html = Get-Content $p.FullName -Raw
 
-    foreach ($tag in 'og:image', 'og:image:width', 'og:image:height', 'og:image:alt') {
+    foreach ($tag in 'og:title', 'og:description', 'og:image', 'og:image:width', 'og:image:height', 'og:image:alt') {
         if ($html -notmatch [regex]::Escape("property=`"$tag`"")) {
             Fail "$($p.Rel) has no $tag"
         }

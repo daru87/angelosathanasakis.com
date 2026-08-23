@@ -225,6 +225,10 @@
 
   var stats = document.querySelectorAll('[data-count]');
 
+  // Follow the page's own language. Hardcoding en-GB rendered 150.000 as
+  // "150,000" on the Greek pages, overwriting the correct markup mid-animation.
+  var numLocale = document.documentElement.lang === 'el' ? 'el-GR' : 'en-GB';
+
   function runCount(el) {
     var target = parseFloat(el.getAttribute('data-count'));
     var suffix = el.getAttribute('data-suffix') || '';
@@ -235,7 +239,7 @@
     function frame(now) {
       var p = Math.min((now - start) / dur, 1);
       var eased = 1 - Math.pow(1 - p, 3); // ease-out cubic
-      el.textContent = prefix + Math.round(target * eased).toLocaleString('en-GB') + suffix;
+      el.textContent = prefix + Math.round(target * eased).toLocaleString(numLocale) + suffix;
       if (p < 1) requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
