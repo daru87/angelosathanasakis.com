@@ -68,6 +68,78 @@
     drawProgress();
   }
 
+  /* ------------------------------------------- reaching the bottom of a page */
+
+  // Fires once when the reader actually gets to the end, and re-arms only after
+  // they have gone a decent way back up, so it is a reward rather than a thing
+  // that retriggers every time a rubber-band scroll nudges the last pixel.
+  if (!reduceMotion) {
+    var celebrated = false;
+
+    var celebrate = function () {
+      var wrap = document.createElement('div');
+      wrap.className = 'deploy';
+      wrap.setAttribute('aria-hidden', 'true');
+
+      // The theme is read exactly once, here, and stamped on as an attribute.
+      // Nothing re-reads it, so toggling the theme mid-run leaves this alone
+      // and it finishes in the theme it began in.
+      wrap.setAttribute('data-theme-lock', currentTheme());
+
+      // Same three stages as the real deploy for this site.
+      var stages = ['check', 'build', 'deploy'];
+      var at = 60;
+
+      stages.forEach(function (name, i) {
+        if (i > 0) {
+          var ln = document.createElement('span');
+          ln.className = 'ln';
+          ln.style.setProperty('--at', at + 'ms');
+          wrap.appendChild(ln);
+          at += 170;
+        }
+
+        var stg = document.createElement('span');
+        stg.className = 'stg';
+        // Set on the stage, inherited by the dot, so the tick lands with it.
+        stg.style.setProperty('--at', at + 'ms');
+
+        var dot = document.createElement('span');
+        dot.className = 'dot';
+        stg.appendChild(dot);
+        stg.appendChild(document.createTextNode(name));
+
+        wrap.appendChild(stg);
+        at += 185;
+      });
+
+      var done = document.createElement('span');
+      done.className = 'done';
+      done.style.setProperty('--at', (at + 70) + 'ms');
+      done.textContent = 'passed';
+      wrap.appendChild(done);
+
+      document.body.appendChild(wrap);
+      // Fade-out starts at 2.35s and takes 0.42s, so 2.9s is safely after it.
+      window.setTimeout(function () { wrap.remove(); }, 2900);
+    };
+
+    var checkBottom = function () {
+      var fromBottom = document.documentElement.scrollHeight -
+                       (window.scrollY + window.innerHeight);
+
+      if (!celebrated && fromBottom <= 4) {
+        celebrated = true;
+        celebrate();
+      } else if (celebrated && fromBottom > 500) {
+        celebrated = false;
+      }
+    };
+
+    window.addEventListener('scroll', checkBottom, { passive: true });
+    window.addEventListener('resize', checkBottom, { passive: true });
+  }
+
   /* ------------------------------------------- keep your place across langs */
 
   // Switching language is a real navigation to a real URL, which is what keeps
