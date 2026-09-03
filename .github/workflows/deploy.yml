@@ -1,0 +1,106 @@
+name: deploy
+
+# The launch gate runs on every push and every pull request. The deploy job runs
+# only on main, and only after the gate passes.
+#
+# No AWS access key exists in this repository or in GitHub. The deploy job asks
+# GitHub for a short-lived OIDC token and exchanges it for temporary credentials
+# against a role whose trust policy is pinned to this repository and to main.
+# See terraform/github-oidc.tf.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Read-only by default. Only the deploy job asks for id-token, and it asks for
+# it in its own block rather than granting it workflow-wide.
+permissions:
+  contents: read
+
+# Two deploys overwriting each other mid-sync would leave the bucket in a state
+# matching neither commit. Queue instead of cancelling, because a cancelled
+# deploy is a half-synced site.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: launch gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 16 checks, and every one exists because something specific went wrong
+      # once. Exits 1 on any failure, which fails the job and blocks the deploy.
+      #
+      # -Launch is the mode for a site that is already live: it FAILS if a
+      # noindex header, robots.txt Disallow or meta tag survives. Without the
+      # flag the script assumes pre-launch and warns that the site is indexable,
+      # which is backwards once the site is published.
+      #
+      # -SiteDir is passed explicitly rather than relying on the script default,
+      # so the path is unambiguous on a Linux runner.
+      - name: tools/check.ps1
+        shell: pwsh
+        run: ./tools/check.ps1 -Launch -SiteDir ./site
+
+  deploy:
+    name: publish
+    needs: gate
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assume the deploy role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: eu-central-1
+          role-session-name: gha-${{ github.run_id }}
+
+      # Assets get a year and immutable, because they are either fingerprinted
+      # or static. HTML is excluded here and uploaded separately below.
+      #
+      # --delete removes files that are gone locally. It is safe alongside
+      # --exclude "*.html" because an excluded path is not considered for
+      # deletion either, so this pass never touches the HTML already up there.
+      - name: Sync assets (long cache)
+        run: |
+          aws s3 sync ./site "s3://${{ vars.S3_ORIGIN_BUCKET }}" \
+            --delete \
+            --exclude "*.html" \
+            --cache-control "public, max-age=31536000, immutable"
+
+      # HTML gets five minutes, so a correction is live in minutes instead of
+      # being cached for a year. charset is set explicitly because the Greek
+      # tree under /el/ renders as mojibake without it.
+      - name: Sync HTML (short cache)
+        run: |
+          aws s3 sync ./site "s3://${{ vars.S3_ORIGIN_BUCKET }}" \
+            --exclude "*" \
+            --include "*.html" \
+            --cache-control "public, max-age=300, must-revalidate" \
+            --content-type "text/html; charset=utf-8"
+
+      - name: Invalidate CloudFront
+        run: |
+          id=$(aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/*" \
+            --query "Invalidation.Id" --output text)
+          {
+            echo "### Deployed"
+            echo ""
+            echo "<https://angelosathanasakis.com>"
+            echo ""
+            echo "Invalidation \`$id\` in progress."
+          } >> "$GITHUB_STEP_SUMMARY"

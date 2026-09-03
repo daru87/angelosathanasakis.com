@@ -15,7 +15,10 @@
 [CmdletBinding()]
 param(
     [switch]$Launch,
-    [string]$SiteDir = (Join-Path $PSScriptRoot '..\site')
+    # Forward slash, not backslash. PowerShell accepts '/' on Windows, but a
+    # backslash is a legal filename character on Linux, so '..\site' resolves on
+    # this laptop and throws on the GitHub Actions runner.
+    [string]$SiteDir = (Join-Path $PSScriptRoot '../site')
 )
 
 $ErrorActionPreference = 'Stop'

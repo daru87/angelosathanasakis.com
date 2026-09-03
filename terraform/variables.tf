@@ -30,7 +30,18 @@ variable "owner" {
 variable "repository" {
   description = "Source repository, for the Repository tag."
   type        = string
-  default     = "github.com/<username>/angelosathanasakis.com"
+  default     = "github.com/daru87/angelosathanasakis.com"
+}
+
+variable "github_repository" {
+  description = <<-EOT
+    owner/repo, without the host. Pins the GitHub Actions OIDC trust policy in
+    github-oidc.tf, so only workflows running on main in THIS repository can
+    assume the deploy role. Getting this wrong is the difference between a
+    scoped role and one any repository on GitHub could assume.
+  EOT
+  type        = string
+  default     = "daru87/angelosathanasakis.com"
 }
 
 variable "domain_name" {
