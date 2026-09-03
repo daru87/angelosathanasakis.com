@@ -29,6 +29,11 @@ resource "aws_iam_openid_connect_provider" "github" {
   tags = local.tags
 }
 
+locals {
+  gh_owner = split("/", var.github_repository)[0]
+  gh_repo  = split("/", var.github_repository)[1]
+}
+
 data "aws_iam_policy_document" "github_assume" {
   statement {
     effect  = "Allow"
@@ -45,16 +50,38 @@ data "aws_iam_policy_document" "github_assume" {
       values   = ["sts.amazonaws.com"]
     }
 
-    # THE IMPORTANT LINE. Scoped to main on this one repository.
+    # THE IMPORTANT BLOCK. Scoped to main on this one repository.
     #
     # Without the ref condition, any branch could assume this role, including a
     # branch pushed by a stranger opening a pull request from a fork. They would
     # then be able to overwrite the live site. The workflow also skips the deploy
     # job on pull_request events, but that is convention and this is enforcement.
+    #
+    # ⚠ GITHUB NOW ISSUES IMMUTABLE SUBJECT CLAIMS, and this cost a failed run.
+    # The documented form everyone shows is:
+    #
+    #   repo:daru87/angelosathanasakis.com:ref:refs/heads/main
+    #
+    # What GitHub actually sent, read out of the token in a real run, was:
+    #
+    #   repo:daru87@149943799/angelosathanasakis.com@1328733141:ref:refs/heads/main
+    #
+    # The numeric owner and repository database IDs are appended, so that
+    # renaming a repository cannot silently redirect trust to a different one.
+    # StringEquals against the documented form fails with the unhelpful message
+    # "Not authorized to perform sts:AssumeRoleWithWebIdentity".
+    #
+    # Both forms are matched below so this keeps working whichever GitHub sends.
+    # Only the numeric IDs are wildcarded; the owner and repository names stay
+    # pinned, and a GitHub username cannot contain '@', so "daru87@*" cannot be
+    # spoofed by registering a lookalike account.
     condition {
-      test     = "StringEquals"
+      test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repository}:ref:refs/heads/main"]
+      values = [
+        "repo:${var.github_repository}:ref:refs/heads/main",
+        "repo:${local.gh_owner}@*/${local.gh_repo}@*:ref:refs/heads/main",
+      ]
     }
   }
 }
