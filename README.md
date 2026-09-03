@@ -1,7 +1,15 @@
 # angelosathanasakis.com
 
+[![deploy](https://github.com/daru87/angelosathanasakis.com/actions/workflows/deploy.yml/badge.svg)](https://github.com/daru87/angelosathanasakis.com/actions/workflows/deploy.yml)
+
 Personal site and portfolio. Static, served from a private S3 origin behind CloudFront,
 provisioned end to end with Terraform.
+
+Deployed by GitHub Actions on every push to `main`, after a 16-check launch gate passes.
+**There is no AWS access key in this repository or in GitHub.** Actions presents a
+short-lived OIDC token and assumes a role whose trust policy is pinned to this repository
+and to `main`; the role can list the origin bucket, write objects and invalidate one
+CloudFront distribution, and nothing else. See `terraform/github-oidc.tf`.
 
 The infrastructure is deliberately public: it is the same S3 + CloudFront + Terraform pattern
 I ship for clients, so the site is its own smallest case study. Live at
