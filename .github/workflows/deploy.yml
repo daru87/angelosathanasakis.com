@@ -78,16 +78,18 @@ jobs:
           role-session-name: gha-${{ github.run_id }}
 
       # Assets get a year and immutable, because they are either fingerprinted
-      # or static. HTML is excluded here and uploaded separately below.
+      # or static. HTML and cv.pdf are excluded here and uploaded separately
+      # below, both with a short cache.
       #
-      # --delete removes files that are gone locally. It is safe alongside
-      # --exclude "*.html" because an excluded path is not considered for
-      # deletion either, so this pass never touches the HTML already up there.
+      # --delete removes files that are gone locally. It is safe alongside these
+      # excludes because an excluded path is not considered for deletion either,
+      # so this pass never touches the HTML or the CV already up there.
       - name: Sync assets (long cache)
         run: |
           aws s3 sync ./site "s3://${{ vars.S3_ORIGIN_BUCKET }}" \
             --delete \
             --exclude "*.html" \
+            --exclude "cv.pdf" \
             --cache-control "public, max-age=31536000, immutable"
 
       # HTML gets five minutes, so a correction is live in minutes instead of
@@ -100,6 +102,21 @@ jobs:
             --include "*.html" \
             --cache-control "public, max-age=300, must-revalidate" \
             --content-type "text/html; charset=utf-8"
+
+      # The CV sits at a fixed URL and its contents change every time the CV is
+      # revised, so it is neither fingerprinted nor static. Serving it immutable
+      # tells a browser that already downloaded it not to revalidate for a year,
+      # which means a recruiter who fetched it in one month would still be
+      # reading that version the next. A CloudFront invalidation cannot reach a
+      # browser cache, so the header is the only thing that fixes it.
+      #
+      # Uploaded with cp rather than sync because sync compares size and mtime,
+      # and a revised CV can easily be the same size.
+      - name: Sync the CV (short cache)
+        run: |
+          aws s3 cp ./site/cv.pdf "s3://${{ vars.S3_ORIGIN_BUCKET }}/cv.pdf" \
+            --cache-control "public, max-age=300, must-revalidate" \
+            --content-type "application/pdf"
 
       - name: Invalidate CloudFront
         run: |
