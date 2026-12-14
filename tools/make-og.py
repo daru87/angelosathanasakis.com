@@ -51,7 +51,7 @@ BOLD, SEMI, REG = "segoeuib.ttf", "seguisb.ttf", "segoeui.ttf"
 
 # page path -> (eyebrow, headline, footnote)
 CARDS = {
-    "home": ("SOLUTIONS ARCHITECT · GENAI & AWS",
+    "home": ("AWS SOLUTIONS ARCHITECT · GENAI",
              "Angelos Athanasakis",
              "Three GenAI systems live in production · 12x AWS Certified"),
     "about": ("ABOUT",
@@ -70,7 +70,7 @@ CARDS = {
                            "Observability across 100 AWS accounts",
                            "EventBridge · Lambda · alarms that attach themselves"),
 
-    "el/home": ("SOLUTIONS ARCHITECT · GENAI & AWS",
+    "el/home": ("AWS SOLUTIONS ARCHITECT · GENAI",
                 "Άγγελος Αθανασάκης",
                 "Τρία συστήματα GenAI σε παραγωγή · 12x AWS Certified"),
     "el/about": ("ΣΧΕΤΙΚΑ",
